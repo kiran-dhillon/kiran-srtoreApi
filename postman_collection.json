@@ -1,0 +1,15 @@
+{
+  "info": { "name": "Branding Accessories Store API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }, { "key": "userId", "value": "" }, { "key": "productId", "value": "" }],
+  "item": [
+    { "name": "Create User", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/users", "body": { "mode": "raw", "raw": "{\n  \"userName\": \"operator0143251\",\n  \"name\": \"Operator User134253\",\n  \"email\": \"operator1234@gmail.com\",\n  \"phone\": \"03221234567\",\n  \"password\": \"operator123\",\n  \"role\": \"operator\",\n  \"permissions\": [\n    { \"module\": \"products\", \"actions\": [\"create\", \"read\", \"update\"] },\n    { \"module\": \"orders\", \"actions\": [\"read\", \"update\"] }\n  ]\n}" } } },
+    { "name": "Get Users", "request": { "method": "GET", "url": "{{baseUrl}}/api/users" } },
+    { "name": "Get User By Id", "request": { "method": "GET", "url": "{{baseUrl}}/api/users/{{userId}}" } },
+    { "name": "Update User", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/users/{{userId}}", "body": { "mode": "raw", "raw": "{\n  \"userName\": \"operator0143251\",\n  \"name\": \"Operator User134253\",\n  \"email\": \"operator1234@gmail.com\",\n  \"phone\": \"03221234567\",\n  \"password\": \"operator123\",\n  \"role\": \"operator\",\n  \"permissions\": [\n    { \"module\": \"products\", \"actions\": [\"create\", \"read\", \"update\"] },\n    { \"module\": \"orders\", \"actions\": [\"read\", \"update\"] }\n  ]\n}" } } },
+    { "name": "Delete User", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/users/{{userId}}" } },
+    { "name": "Create Product", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/products", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Custom Logo Keychain\",\n  \"sku\": \"ACC-KEY-001\",\n  \"category\": \"Keychains\",\n  \"brand\": \"Kiran Branding Store\",\n  \"price\": 450,\n  \"stock\": 100,\n  \"description\": \"Personalized logo keychain for branding.\"\n}" } } },
+    { "name": "Get Products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products" } },
+    { "name": "Update Product", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/products/{{productId}}", "body": { "mode": "raw", "raw": "{\n  \"price\": 500,\n  \"stock\": 80\n}" } } },
+    { "name": "Delete Product", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/{{productId}}" } }
+  ]
+}
